@@ -1,0 +1,48 @@
+function send(){
+
+let input = document.getElementById("msg");
+let text = input.value.trim();
+
+if(text=="") return;
+
+let chat = document.getElementById("chat");
+
+chat.innerHTML += `
+<div class="user">${text}</div>
+`;
+
+let message = text.toLowerCase();
+let reply = "";
+
+if(message.includes("founder of nh") ||
+   message.includes("who made nh") ||
+   message.includes("who created nh") ||
+   message.includes("who is the founder of nh")){
+    reply = "The founder of NH AI is NASIR HUSSAIN.";
+}
+else if(message.includes("your name")){
+    reply = "My name is NH AI.";
+}
+else if(message.includes("hello") || message.includes("hi")){
+    reply = "Hello! 👋 Welcome to NH AI. How can I help you today?";
+}
+else if(message.includes("bye")){
+    reply = "Goodbye! Have a great day. 😊";
+}
+else{
+    reply = "I'm NH AI. Connect me to an AI model or API to answer any question intelligently.";
+}
+
+setTimeout(function(){
+
+chat.innerHTML += `
+<div class="bot">${reply}</div>
+`;
+
+chat.scrollTop = chat.scrollHeight;
+
+},500);
+
+input.value = "";
+
+}
